@@ -1,9 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>AI Task Manager</title></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Task Manager</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
 <body>
-<h1>AI Task Manager</h1>
-<p>The API is running. The web interface is coming in the next step.</p>
-<p><a href="/api/info">/api/info</a></p>
+<header>
+  <h1>AI Task Manager</h1>
+  <div id="user-box" hidden>
+    <span id="user-name"></span>
+    <button id="logout-btn" class="secondary">Log out</button>
+  </div>
+</header>
+
+<p id="message" role="status"></p>
+
+<!-- ========== Login / register ========== -->
+<section id="auth-view" class="card narrow">
+  <h2 id="auth-title">Log in</h2>
+  <form id="auth-form">
+    <input type="text" id="auth-name" placeholder="Your name" hidden>
+    <input type="email" id="auth-email" placeholder="Email" required>
+    <input type="password" id="auth-password" placeholder="Password (min. 8 characters)" required minlength="8">
+    <button type="submit" id="auth-submit">Log in</button>
+  </form>
+  <p class="muted"><a href="#" id="auth-toggle">No account? Register</a></p>
+</section>
+
+<!-- ========== Main app ========== -->
+<main id="app-view" hidden>
+  <section id="summary" class="summary"></section>
+
+  <section class="card">
+    <h2 id="form-title">New task</h2>
+    <form id="task-form">
+      <input type="text" id="task-title" placeholder="What do you need to do?" required maxlength="200">
+      <textarea id="task-description" placeholder="Description (optional)" maxlength="2000" rows="2"></textarea>
+      <div class="row">
+        <label>Category <select id="task-category"></select></label>
+        <label>Priority
+          <select id="task-priority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM" selected>Medium</option>
+            <option value="HIGH">High</option>
+          </select>
+        </label>
+        <label>Due date <input type="date" id="task-due"></label>
+      </div>
+      <textarea id="task-subtasks" placeholder="Subtasks, one per line (optional)" rows="3"></textarea>
+      <div class="row">
+        <button type="button" id="suggest-btn" class="ai">✨ Suggest with AI</button>
+        <button type="submit" id="task-submit">Add task</button>
+        <button type="button" id="cancel-edit" class="secondary" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <!-- shown after "Suggest with AI": the user decides, nothing is saved automatically -->
+    <div id="suggestion" class="suggestion" hidden>
+      <p><strong>Suggestion</strong> <span id="sg-source" class="badge"></span></p>
+      <p id="sg-fallback" class="muted"></p>
+      <p>Category: <strong id="sg-category"></strong> · Priority: <strong id="sg-priority"></strong></p>
+      <p id="sg-reason" class="muted"></p>
+      <ul id="sg-subtasks"></ul>
+      <div class="row">
+        <button type="button" id="sg-apply">Apply to form</button>
+        <button type="button" id="sg-dismiss" class="secondary">Dismiss</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <input type="search" id="filter-q" placeholder="Search title">
+      <select id="filter-status">
+        <option value="">All statuses</option>
+        <option value="TODO">To do</option>
+        <option value="IN_PROGRESS">In progress</option>
+        <option value="DONE">Done</option>
+      </select>
+      <select id="filter-priority">
+        <option value="">All priorities</option>
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+      </select>
+      <select id="filter-category"></select>
+    </div>
+    <div id="task-list"></div>
+  </section>
+</main>
+
+<footer class="muted">Team Project IT · students 73799 &amp; 72011 · <a href="/api/info">API info</a></footer>
+<script src="app.js?v=1"></script>
 </body>
 </html>
