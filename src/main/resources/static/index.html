@@ -50,6 +50,10 @@
         <label>Due date <input type="date" id="task-due"></label>
       </div>
       <textarea id="task-subtasks" placeholder="Subtasks, one per line (optional)" rows="3"></textarea>
+      <div id="applied-banner" class="applied-banner" hidden>
+          <span id="applied-text"></span>
+          <button type="button" id="clear-applied" class="link-btn">Detach</button>
+      </div>
       <div class="row">
         <button type="button" id="suggest-btn" class="ai">✨ Suggest with AI</button>
         <button type="submit" id="task-submit">Add task</button>
