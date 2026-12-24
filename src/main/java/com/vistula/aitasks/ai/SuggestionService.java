@@ -59,8 +59,8 @@ public class SuggestionService {
                 title, source, fallbackReason, suggestion, latencyMs));
 
         String categoryName = suggestion.category();
-        Long categoryId = categories.stream()
-                .filter(c -> c.getName().equals(categoryName))
+        Long categoryId = categoryName == null ? null : categories.stream()
+                .filter(c -> c.getName().equalsIgnoreCase(categoryName))
                 .map(Category::getId)
                 .findFirst().orElse(null);
         return new SuggestionResponse(saved.getId(), source, fallbackReason, categoryId, categoryName,
